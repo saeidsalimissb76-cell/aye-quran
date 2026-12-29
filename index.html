@@ -74,6 +74,27 @@ input,select,textarea{text-align:center}
 
 .global-reciter-search{margin:10px 0;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);text-align:right}.global-reciter-search label{display:block;color:var(--ink);font-size:10px;font-weight:700;margin-bottom:6px}.global-reciter-search input{flex:1;min-width:0;height:37px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font:10px Vazirmatn,sans-serif;padding:0 9px}.global-reciter-search .library-row{margin:6px 0}.global-reciter-search select{width:100%;height:38px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font:10px Vazirmatn,sans-serif;padding:0 8px}.global-reciter-results{display:flex;flex-direction:column;gap:5px;max-height:150px;overflow:auto}.global-reciter-result{display:flex;justify-content:space-between;align-items:center;text-align:right;width:100%;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--paper);color:var(--ink);font:10px Vazirmatn,sans-serif}.global-reciter-result small{color:var(--muted);font-size:9px}.global-reciter-note{margin:6px 0 0!important;font-size:9px!important;color:var(--muted)!important}.managed-reciter-box{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:11px;background:var(--paper)}.managed-reciter-title{font-size:10px;font-weight:700;color:var(--gold);margin:0 0 7px}.managed-reciter-list{display:grid;gap:6px}.managed-reciter-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 8px;border:1px solid var(--line);border-radius:9px;background:var(--bg);font-size:10px}.managed-reciter-row span{min-width:0;overflow-wrap:anywhere}.managed-reciter-row button{flex:0 0 auto;border:1px solid #c77b70;border-radius:8px;background:transparent;color:#b65d50;padding:5px 8px;font:10px Vazirmatn,sans-serif}.managed-reciter-empty{font-size:9px;color:var(--muted)}
 .library-status{font-size:10px;color:var(--muted);line-height:1.8}.library-list{font-size:10px;color:var(--ink);max-height:120px;overflow:auto;text-align:right;margin-top:8px}.library-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 8px;border-bottom:1px solid var(--line);border-radius:10px;cursor:pointer;transition:background .15s}.library-item:active,.library-item:focus-visible{background:var(--soft);outline:2px solid var(--gold);outline-offset:1px}.library-item-label{flex:1;min-width:0;text-align:right;cursor:pointer}.library-item-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}.library-item button{border:0;background:transparent;color:#a97727;font:11px Vazirmatn,sans-serif;cursor:pointer;padding:6px 8px;border-radius:8px}.library-item .library-play{background:var(--soft);font-weight:700}.library-item button:disabled{opacity:.55}
+
+.noor-archive{position:relative;z-index:2;padding:22px 0}
+.noor-head{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;text-align:center}
+.noor-head h2{margin:5px 0;color:var(--gold);font-size:19px}
+.noor-head p{margin:4px 0;color:var(--muted);font-size:10px;line-height:1.9}
+.noor-search{width:100%;height:43px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font:12px Vazirmatn,sans-serif;padding:0 12px;margin:0 0 10px}
+.noor-status{font-size:10px;color:var(--muted);text-align:center;margin:8px 0 12px}
+.noor-section{background:var(--paper);border:1px solid var(--line);border-radius:15px;margin:9px 0;overflow:hidden}
+.noor-section summary{list-style:none;cursor:pointer;padding:12px 14px;text-align:right}
+.noor-section summary::-webkit-details-marker{display:none}
+.noor-section summary:after{content:'＋';float:left;color:var(--gold);font-weight:700}
+.noor-section[open] summary:after{content:'−'}
+.noor-section-title{display:block;color:var(--ink);font-size:12px;font-weight:700;line-height:1.8}
+.noor-section-meta{display:block;color:var(--muted);font-size:9px;margin-top:3px}
+.noor-lines{border-top:1px solid var(--line);padding:8px 12px 12px}
+.noor-line{padding:10px 2px;border-bottom:1px solid var(--line);text-align:right}
+.noor-line:last-child{border-bottom:0}
+.noor-line-text{font-size:12px;line-height:2.1;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.noor-line-role{font-size:8px;color:var(--gold);margin-top:3px;direction:ltr;text-align:left;overflow-wrap:anywhere}
+.noor-source-link{display:inline-block;color:var(--gold);font-size:10px;margin:9px 0 2px}
+.tabs{grid-template-columns:1fr 1fr}
 </style></head>
 <body>
 <div class="app">
@@ -118,7 +139,7 @@ input,select,textarea{text-align:center}
 <div class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5c3-1 5.7-.4 8 1.8v12c-2.3-2.2-5-2.8-8-1.8zM20 5.5c-3-1-5.7-.4-8 1.8v12c2.3-2.2 5-2.8 8-1.8z"/></svg> ترجمه فارسی</div>
 <p class="translation" id="translation"></p><p class="footnotes" id="translationNotes"></p>
 <div class="separator"></div>
-<div class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17c5-1 8-5 10-12 1 7-1 13-7 15-2 .6-4-.5-3-3Z"/><path d="M5 21c3-5 6-8 11-12"/></svg> تفسیر سعدی</div>
+<div class="label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17c5-1 8-5 10-12 1 7-1 13-7 15-2 .6-4-.5-3-3Z"/><path d="M5 21c3-5 6-8 11-12"/></svg> تفسیر نور</div>
 <p class="tafsir" id="tafsir">برای دریافت متن معتبر، کمی صبر کن…</p><p class="footnotes" id="tafsirNotes"></p><p class="source" id="sourceLine">ترجمه و تفسیر با ذکر منبع و نسخه</p>
 </div></article>
 <div class="verse-nav"><button id="prevVerse">→ آیه قبلی</button><button id="nextVerse">آیه بعدی ←</button></div>
@@ -134,8 +155,15 @@ input,select,textarea{text-align:center}
 <div class="full-surah-list" id="fullSurahList"></div>
 </section>
 <section class="saved-view hidden" id="saved"><button class="tab" id="savedBack" style="width:100%;margin-bottom:16px">بازگشت</button><h2>آیات ذخیره‌شده</h2><p>آیه‌هایی که برای بازگشت دوباره نگه داشته‌ای</p><div class="saved-list" id="savedList"></div></section>
-<nav class="tabs"><button class="tab" id="savedTab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4z"/></svg> ذخیره‌شده‌ها <span id="count"></span></button></nav>
-<div class="source-info"><strong>منابع و پدیدآورندگان</strong><br>ترجمه فارسی: گروه مرکز ترجمه رواد، با همکاری انجمن دعوت در ربوه و انجمن خدمت به محتوای اسلامی؛ ناشر/منبع انتشار دیجیتال: QuranEnc.com؛ نسخه V1.1.3 (۲۴ فوریه ۲۰۲۶) · <a href="https://quranenc.com/fa/browse/persian_ih/" target="_blank" rel="noopener">مشاهده منبع</a><br>تفسیر: اثر عبدالرحمن بن ناصر السعدی؛ ترجمه فارسی و انتشار دیجیتال در QuranEnc.com؛ نسخه V1.0.0 (۲۷ ژوئیه ۲۰۲۶) · <a href="https://quranenc.com/fa/browse/persian_saadi/" target="_blank" rel="noopener">مشاهده منبع</a><br>متن عربی و ترجمه از API رسمی <a href="https://quranenc.com/fa/home/api" target="_blank" rel="noopener">QuranEnc</a> دریافت می‌شود. متن ترجمه و تفسیر بدون دخل‌وتصرف نمایش داده می‌شود.<br>اطلاعات شماره جزء و صفحه: AlQuran Cloud API.
+<section class="noor-archive hidden" id="noorArchive">
+ <button class="tab" id="noorBack" style="width:100%;margin-bottom:14px">بازگشت</button>
+ <div class="noor-head"><div class="arch-ornament">۞</div><h2>گنجینهٔ تفسیر نور</h2><p>متن اصلی ۱۳۱ بخش منبع، با حفظ ترتیب خطوط و بدون حذف محتوا.</p><p>نشانگرها و نقش‌های ساختاری به‌تنهایی به معنی اتصال قطعی متن به یک آیه نیستند.</p></div>
+ <input class="noor-search" id="noorSearch" type="search" placeholder="جست‌وجو در عنوان یا متن تفسیر نور…">
+ <div class="noor-status" id="noorStatus">برای دریافت متن کامل گنجینه، کمی صبر کن…</div>
+ <div id="noorSections"></div>
+</section>
+<nav class="tabs"><button class="tab" id="savedTab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4z"/></svg> ذخیره‌شده‌ها <span id="count"></span></button><button class="tab" id="noorTab">گنجینهٔ تفسیر نور</button></nav>
+<div class="source-info"><strong>منابع و پدیدآورندگان</strong><br>ترجمه فارسی: گروه مرکز ترجمه رواد، با همکاری انجمن دعوت در ربوه و انجمن خدمت به محتوای اسلامی؛ ناشر/منبع انتشار دیجیتال: QuranEnc.com؛ نسخه V1.1.3 (۲۴ فوریه ۲۰۲۶) · <a href="https://quranenc.com/fa/browse/persian_ih/" target="_blank" rel="noopener">مشاهده منبع</a><br>تفسیر نور: حجت‌الاسلام محسن قرائتی؛ متن منبع گردآوری‌شده از <a href="https://persianquran.com/tafasir/noor/1" target="_blank" rel="noopener">پایگاه فارسی‌قرآن</a>. خطوط و ترتیب بخش‌ها در گنجینه حفظ شده‌اند. اتصال معنایی هر قطعه به آیه هنوز تأیید نشده است.<br>متن عربی و ترجمه از API رسمی <a href="https://quranenc.com/fa/home/api" target="_blank" rel="noopener">QuranEnc</a> دریافت می‌شود.<br>اطلاعات شماره جزء و صفحه: AlQuran Cloud API.
 صوت تلاوت آیه‌به‌آیه: مشاری العفاسی از Quran API؛ شهریار پرهیزگار و کریم منصوری از EveryAyah و آینه Maqra؛ فهرست قاریان بین‌المللی و تلاوت‌های بیشتر از MP3Quran API. فایل کامل سوره از منبع اصلی MP3Quran دریافت و فقط در حافظه همین دستگاه ذخیره می‌شود. با حفظ انتساب به قاری و پیوند به <a href="https://everyayah.com/" target="_blank" rel="noopener">EveryAyah</a>. فایل صوتی فقط با انتخاب کاربر پخش می‌شود.</div><div class="footer">آیه · همراهی کوتاه با کلام خداوند</div>
 </div>
 <div class="modal hidden" id="modal"><div class="sheet"><div class="sheet-head"><strong>کارت تصویری آیه</strong><button class="round" id="close" aria-label="بستن">×</button></div><p>کارت اختصاصی آماده اشتراک‌گذاری است.</p><img id="preview" alt="کارت تصویری آیه"><div class="share-buttons"><button class="gold-btn" id="download">ذخیره تصویر</button><button class="soft-btn" id="send">ارسال تصویر</button></div></div></div>
@@ -148,10 +176,12 @@ function localizeDigitText(node){if(node.nodeType===Node.TEXT_NODE){const tag=no
 localizeDigitText(document.body);
 new MutationObserver(records=>{for(const record of records){if(record.type==='characterData')localizeDigitText(record.target);else record.addedNodes.forEach(localizeDigitText);}}).observe(document.body,{subtree:true,childList:true,characterData:true});
 const API='https://quranenc.com/api/v1';
-const TRANSLATION_KEY='persian_ih', TAFSIR_KEY='persian_saadi';
-const TRANSLATION_VERSION='V1.1.3', TAFSIR_VERSION='V1.0.0';
+const TRANSLATION_KEY='persian_ih';
+const TRANSLATION_VERSION='V1.1.3';
 const SURA_COUNTS=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
 let current=null, saved=(()=>{try{return JSON.parse(localStorage.getItem('ayah_saved')||'[]').filter(x=>x&&typeof x==='object')}catch(e){return[]}})();
+let noorSections=null,noorLoadPromise=null,noorRendered=false;
+let noorAyahMap=null,noorAyahLoadPromise=null;
 let night=localStorage.getItem('ayah_night')==='1',cardBlob=null,suraNames={},suraCache=new Map(),metaCache=new Map(),searchBusy=false;
 let audioVerseKey='',audioUrlKey='',repeatAudio=false;
 const RECITER_NAMES={'1':'مشاری العفاسی','parhizgar':'شهریار پرهیزگار','karim':'کریم منصوری'};
@@ -254,22 +284,112 @@ function dateIndex(){return Math.floor(Date.now()/86400000)%6236}
 function verseIndex(s,n){let total=n-1;for(let i=0;i<s-1;i++)total+=SURA_COUNTS[i];return total}
 async function getVerseMeta(s,n){const key=`${s}:${n}`;if(metaCache.has(key))return metaCache.get(key);const index=verseIndex(s,n)+1;try{const r=await fetch(`https://api.alquran.cloud/v1/ayah/${index}`);if(!r.ok)throw Error('metadata unavailable');const j=await r.json();const data=j&&j.data?j.data:{};const meta={juz:data.juz,page:data.page};metaCache.set(key,meta);return meta}catch(e){return null}}
 async function getSura(s){if(suraCache.has(s))return suraCache.get(s);const r=await fetch(`${API}/translation/sura/${TRANSLATION_KEY}/${s}`);if(!r.ok)throw Error('translation fetch failed');const j=await r.json();if(!j.result||!j.result.length)throw Error('empty sura');suraCache.set(s,j.result);return j.result}
+
+async function loadNoorAyahMap(){
+ if(noorAyahMap)return noorAyahMap;
+ if(noorAyahLoadPromise)return noorAyahLoadPromise;
+ noorAyahLoadPromise=(async()=>{
+  const response=await fetch('data/tafsir_by_ayah_v3.json');
+  if(!response.ok)throw new Error('دریافت داده تفسیر نور ناموفق بود: '+response.status);
+  const rows=await response.json();
+  if(!Array.isArray(rows))throw new Error('ساختار داده تفسیر نور معتبر نیست');
+  const map=new Map();
+  for(const row of rows){
+   if(row&&Number.isInteger(Number(row.surah))&&Number.isInteger(Number(row.ayah))){
+    map.set(`${Number(row.surah)}:${Number(row.ayah)}`,row);
+   }
+  }
+  noorAyahMap=map;
+  return map;
+ })();
+ try{return await noorAyahLoadPromise}
+ catch(e){noorAyahLoadPromise=null;throw e}
+}
+async function getNoorAyahRecord(s,n){
+ const map=await loadNoorAyahMap();
+ return map.get(`${Number(s)}:${Number(n)}`)||null;
+}
+
+
 async function loadVerse(s,n,kind='search'){
  stopVerseAudio();
- if(s<1||s>114||n<1||n>SURA_COUNTS[s-1]){toast('شماره سوره یا آیه معتبر نیست');return}
- $('arabic').textContent='در حال دریافت آیه…';$('translation').textContent='در حال دریافت ترجمه…';$('tafsir').textContent='در حال دریافت تفسیر…';
+ if(s<1||s>114||n<1||n>SURA_COUNTS[s-1]){
+  toast('شماره سوره یا آیه معتبر نیست');
+  return;
+ }
+ $('arabic').textContent='در حال دریافت آیه…';
+ $('translation').textContent='در حال دریافت ترجمه…';
+ $('tafsir').textContent='در حال دریافت تفسیر نور…';
+ let tafsirText='برای این آیه در داده ساختاری فعلی متن متصل‌شده‌ای موجود نیست؛ متن منبع را می‌توانی در گنجینه تفسیر نور بررسی کنی.';
+ let tafsirNotes='این آیه در نقشه فعلی اتصال ساختاری، بلوک قابل نمایش ندارد.';
+ let tafsirAvailable=false;
+
  try{
-  const rows=await getSura(s),row=rows.find(x=>Number(x.aya)===n);
+  const rows=await getSura(s);
+  const row=rows.find(x=>Number(x.aya)===n);
   if(!row)throw Error('verse missing');
-  const tafsirPromise=fetch(`${API}/translation/aya/${TAFSIR_KEY}/${s}/${n}`).then(r=>r.ok?r.json():null).catch(()=>null);
-  const names=suraNames;const tj=await tafsirPromise;const tr=tj&&tj.result?String(tj.result.translation||''):'';
-  current={id:`${s}:${n}`,s:s,sn:names[String(s)]||`سوره ${s}`,n,a:row.arabic_text||'',t:row.translation||'',f:tr||'متن این بخش از تفسیر در دسترس نبود. می‌توانی متن تفسیر را در منبع اصلی بررسی کنی.',footnotes:String(row.footnotes||''),tafsirNotes:String(tj&&tj.result?tj.result.footnotes||'':''),tafsirAvailable:!!tr,kind};
-  draw();$('suraSelect').value=String(s);$('ayaNumber').value=toPersianDigits(n);
+
+  try{
+   const tafsirRecord=await getNoorAyahRecord(s,n);
+   if(tafsirRecord&&Array.isArray(tafsirRecord.tafsir_blocks)){
+    const blocks=tafsirRecord.tafsir_blocks;
+    const texts=blocks
+     .map(block=>block&&typeof block.text_exact==='string'?block.text_exact:'')
+     .filter(text=>text.length>0);
+
+    if(texts.length){
+     tafsirText=texts.join('\n\n');
+     tafsirAvailable=true;
+
+     const first=blocks[0]||{};
+     const last=blocks[blocks.length-1]||{};
+     const section=first.section_title||'تفسیر نور';
+     const lineStart=first.source_line_start;
+     const lineEnd=last.source_line_end;
+     const lineInfo=(lineStart!=null&&lineEnd!=null)
+      ?` · خطوط منبع ${lineStart} تا ${lineEnd}`
+      :'';
+
+     tafsirNotes='اتصال ساختاری بر اساس مرزهای نشانه‌گذاری منبع؛ هنوز بازبینی معنایی و تحریری نشده است.'
+      +` · ${section}${lineInfo}`;
+    }
+   }
+  }catch(tafsirError){
+   console.warn('Noor V3 data could not be loaded:',tafsirError);
+   tafsirText='بارگذاری داده تفسیر نور ناموفق بود؛ متن اصلی در گنجینه تفسیر نور محفوظ است.';
+   tafsirNotes='برای دریافت تفسیر، اتصال اینترنت و در دسترس بودن فایل داده را بررسی کن.';
+  }
+
+  const names=suraNames;
+  current={
+   id:`${s}:${n}`,
+   s:s,
+   sn:names[String(s)]||`سوره ${s}`,
+   n:n,
+   a:row.arabic_text||'',
+   t:row.translation||'',
+   f:tafsirText,
+   footnotes:String(row.footnotes||''),
+   tafsirNotes:tafsirNotes,
+   tafsirAvailable:tafsirAvailable,
+   kind
+  };
+
+  draw();
+  $('suraSelect').value=String(s);
+  $('ayaNumber').value=toPersianDigits(n);
   $('introTitle').textContent='قرآن کریم';
-  if(!tr)toast('آیه و ترجمه دریافت شد؛ تفسیر این آیه فعلاً در دسترس نیست');
- }catch(e){$('arabic').textContent='اتصال به منبع آیات برقرار نشد';$('translation').textContent='لطفاً اتصال اینترنت را بررسی کن و دوباره تلاش کن.';$('tafsir').textContent='';toast('دریافت آیه ناموفق بود؛ دوباره تلاش کن')}
+ }catch(e){
+  console.error('Verse loading failed:',e);
+  $('arabic').textContent='اتصال به منبع آیات برقرار نشد';
+  $('translation').textContent='لطفاً اتصال اینترنت را بررسی کن و دوباره تلاش کن.';
+  $('tafsir').textContent='';
+  $('tafsirNotes').textContent='';
+  toast('دریافت آیه ناموفق بود؛ دوباره تلاش کن');
+ }
 }
-function draw(){if(!current)return;$('verseKicker').classList.toggle('hidden',current.kind!=='today');$('arabic').textContent=current.a;$('audioReciterName').textContent=RECITER_NAMES[$('reciterSelect').value]||'قاری انتخاب‌شده';$('ref').textContent=`سوره ${current.sn} · آیه ${current.n}`;$('verseMeta').textContent='در حال دریافت شماره جزء و صفحه…';const metaKey=current.id;getVerseMeta(current.s,current.n).then(meta=>{if(!current||current.id!==metaKey)return;if(!meta){$('verseMeta').textContent='شماره جزء و صفحه فعلاً در دسترس نیست';return}$('verseMeta').textContent=`جزء ${meta.juz} · صفحه ${meta.page}`});$('prevVerse').disabled=verseIndex(current.s,current.n)===0;$('nextVerse').disabled=verseIndex(current.s,current.n)===6235;$('translation').textContent=current.t;$('translationNotes').textContent=current.footnotes?`پاورقی ترجمه: ${current.footnotes}`:'';$('tafsir').textContent=current.f;$('tafsirNotes').textContent=current.tafsirNotes?`پاورقی تفسیر: ${current.tafsirNotes}`:'';$('sourceLine').textContent=`ترجمه مرکز ترجمه رواد ${TRANSLATION_VERSION} · تفسیر سعدی ${TAFSIR_VERSION}`;let yes=saved.some(v=>v.id===current.id);$('favorite').classList.toggle('active',yes);$('heart').setAttribute('fill',yes?'currentColor':'none');$('count').textContent=saved.length?`(${saved.length})`:''}
+
+function draw(){if(!current)return;$('verseKicker').classList.toggle('hidden',current.kind!=='today');$('arabic').textContent=current.a;$('audioReciterName').textContent=RECITER_NAMES[$('reciterSelect').value]||'قاری انتخاب‌شده';$('ref').textContent=`سوره ${current.sn} · آیه ${current.n}`;$('verseMeta').textContent='در حال دریافت شماره جزء و صفحه…';const metaKey=current.id;getVerseMeta(current.s,current.n).then(meta=>{if(!current||current.id!==metaKey)return;if(!meta){$('verseMeta').textContent='شماره جزء و صفحه فعلاً در دسترس نیست';return}$('verseMeta').textContent=`جزء ${meta.juz} · صفحه ${meta.page}`});$('prevVerse').disabled=verseIndex(current.s,current.n)===0;$('nextVerse').disabled=verseIndex(current.s,current.n)===6235;$('translation').textContent=current.t;$('translationNotes').textContent=current.footnotes?`پاورقی ترجمه: ${current.footnotes}`:'';$('tafsir').textContent=current.f;$('tafsirNotes').textContent=current.tafsirNotes?`پاورقی تفسیر: ${current.tafsirNotes}`:'';$('sourceLine').textContent=current.tafsirAvailable?'ترجمه مرکز ترجمه رواد '+TRANSLATION_VERSION+' · تفسیر نور، محسن قرائتی · اتصال ساختاری، نیازمند بازبینی':'ترجمه مرکز ترجمه رواد '+TRANSLATION_VERSION+' · تفسیر نور، محسن قرائتی · متن منبع در گنجینه';let yes=saved.some(v=>v.id===current.id);$('favorite').classList.toggle('active',yes);$('heart').setAttribute('fill',yes?'currentColor':'none');$('count').textContent=saved.length?`(${saved.length})`:''}
 function normalizeSearch(value){return String(value||'').normalize('NFKC').toLowerCase().replace(/[\u064B-\u065F\u0670\u06D6-\u06EDـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ك/g,'ک').replace(/ي/g,'ی').replace(/ى/g,'ی').replace(/ة/g,'ه').replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim()}
 async function searchQuran(){const raw=$('qSearch').value.trim(),query=normalizeSearch(raw);if(query.length<2){toast('برای جست‌وجو حداقل دو حرف بنویس');return}if(searchBusy)return;searchBusy=true;$('searchBtn').disabled=true;$('searchResults').innerHTML='';let matches=[],failed=0,done=0;const status=$('searchStatus');status.textContent='در حال جست‌وجو در ترجمه و متن عربی تمام قرآن…';try{for(let start=1;start<=114;start+=8){const nums=Array.from({length:Math.min(8,115-start)},(_,i)=>start+i);const batch=await Promise.allSettled(nums.map(getSura));batch.forEach((result,i)=>{done++;if(result.status!=='fulfilled'){failed++;return}const sura=nums[i],rows=result.value;for(const row of rows){const ar=normalizeSearch(row.arabic_text),fa=normalizeSearch(row.translation);if(ar.includes(query)||fa.includes(query)){matches.push({s:sura,n:Number(row.aya),a:row.arabic_text||'',t:row.translation||'',sn:suraNames[String(sura)]||`سوره ${sura}`})}}});status.textContent=`در حال بررسی سوره‌ها… ${done} از ۱۱۴`;}
 matches.sort((a,b)=>a.s-b.s||a.n-b.n);const shown=matches.slice(0,40);$('searchResults').innerHTML='';if(!shown.length){status.textContent=failed===114?'اتصال به منبع جست‌وجو برقرار نشد.':'نتیجه‌ای برای این عبارت پیدا نشد.';return}status.textContent=`${matches.length} نتیجه پیدا شد${matches.length>40?'؛ ۴۰ نتیجه اول نمایش داده می‌شود.':''}${failed?` (${failed} سوره بارگیری نشد)`:''}`;shown.forEach(v=>{const btn=document.createElement('button');btn.className='search-result';const title=document.createElement('strong');title.textContent=`سوره ${v.sn} · آیه ${v.n}`;const ar=document.createElement('div');ar.className='result-ar';ar.textContent=v.a;const fa=document.createElement('div');fa.className='result-fa';fa.textContent=v.t;btn.append(title,ar,fa);btn.onclick=()=>{loadVerse(v.s,v.n,'search');$('searchResults').innerHTML='';$('searchStatus').textContent='برای جست‌وجوی عبارت دیگری، متن تازه‌ای وارد کن.';window.scrollTo({top:0,behavior:'smooth'})};$('searchResults').append(btn)});}catch(e){status.textContent='جست‌وجو ناموفق بود؛ اتصال اینترنت را بررسی کن.'}finally{searchBusy=false;$('searchBtn').disabled=false}}
@@ -277,7 +397,7 @@ async function moveVerse(delta){if(!current)return;const nextIndex=verseIndex(cu
 function theme(){document.body.classList.toggle('night',night);$('themeSvg').innerHTML=night?'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>':'<path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/>'}
 async function displayFullSurah(s){
  if(!Number.isInteger(s)||s<1||s>114)return;
- $('home').classList.add('hidden');$('saved').classList.add('hidden');$('fullSurahView').classList.remove('hidden');$('savedTab').classList.remove('active');
+ $('home').classList.add('hidden');$('saved').classList.add('hidden');$('noorArchive').classList.add('hidden');$('fullSurahView').classList.remove('hidden');$('savedTab').classList.remove('active');$('noorTab').classList.remove('active');
  const title=suraNames[String(s)]||`سوره ${s}`;$('fullSurahTitle').textContent=title;$('fullSurahSubtitle').textContent=`${SURA_COUNTS[s-1]} آیه · متن عربی و ترجمه فارسی · بدون تفسیر`;$('fullSurahList').innerHTML='<div class="empty">در حال دریافت متن و ترجمه سوره…</div>';
  window.scrollTo({top:0,behavior:'smooth'});
  try{
@@ -288,7 +408,7 @@ async function displayFullSurah(s){
 }
 function showFullSurahBack(){ $('fullSurahView').classList.add('hidden');$('home').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'}) }
 function showSaved(){
- $('home').classList.add('hidden');$('fullSurahView').classList.add('hidden');$('saved').classList.remove('hidden');$('savedTab').classList.add('active');
+ $('home').classList.add('hidden');$('fullSurahView').classList.add('hidden');$('noorArchive').classList.add('hidden');$('saved').classList.remove('hidden');$('savedTab').classList.add('active');$('noorTab').classList.remove('active');
  const list=$('savedList');list.innerHTML='';
  if(!saved.length){list.innerHTML='<div class="empty"><b>۞</b>هنوز آیه‌ای ذخیره نکرده‌ای.<br>با لمس قلب، آیه‌های دوست‌داشتنی‌ات اینجا می‌مانند.</div>';return}
  saved.forEach(v=>{
@@ -306,7 +426,55 @@ function showSaved(){
   d.append(info,play,del);list.append(d);
  });
 }
-function showHome(){$('saved').classList.add('hidden');$('fullSurahView').classList.add('hidden');$('home').classList.remove('hidden');$('savedTab').classList.remove('active');window.scrollTo({top:0,behavior:'smooth'})}
+async function loadNoorSections(){
+ if(noorSections)return noorSections;
+ if(noorLoadPromise)return noorLoadPromise;
+ noorLoadPromise=(async()=>{
+  const response=await fetch('data/tafsir_source_sections.jsonl');
+  if(!response.ok)throw new Error('دریافت فایل گنجینه ناموفق بود: '+response.status);
+  const raw=await response.text();
+  const rows=raw.split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line));
+  noorSections=rows;
+  return rows;
+ })();
+ try{return await noorLoadPromise}catch(e){noorLoadPromise=null;throw e}
+}
+function renderNoorArchive(){
+ const query=normalizeSearch($('noorSearch').value);
+ const host=$('noorSections');host.innerHTML='';
+ const rows=noorSections||[];
+ const filtered=query?rows.filter(section=>normalizeSearch(section.section_title||'').includes(query)||(section.lines||[]).some(line=>normalizeSearch(line.text_exact||'').includes(query))):rows;
+ $('noorStatus').textContent=`${toPersianDigits(filtered.length)} بخش از ${toPersianDigits(rows.length)} بخش منبع${query?' · نتایج جست‌وجو':''}`;
+ filtered.forEach(section=>{
+  const details=document.createElement('details');details.className='noor-section';
+  const summary=document.createElement('summary');
+  const title=document.createElement('span');title.className='noor-section-title';title.textContent=section.section_title||`بخش ${section.section_index}`;
+  const meta=document.createElement('span');meta.className='noor-section-meta';meta.textContent=`رکورد ${toPersianDigits(section.record_surah)} · بخش ${toPersianDigits(section.section_index)} · ${toPersianDigits(section.line_count)} خط`;
+  summary.append(title,meta);details.append(summary);
+  const content=document.createElement('div');content.className='noor-lines';
+  details.addEventListener('toggle',()=>{
+   if(!details.open||content.dataset.loaded==='1')return;
+   (section.lines||[]).forEach(line=>{
+    const item=document.createElement('div');item.className='noor-line';
+    const text=document.createElement('div');text.className='noor-line-text';text.textContent=typeof line==='string'?line:(line.text_exact||'');
+    item.append(text);
+    if(line&&typeof line==='object'&&line.structural_role){const role=document.createElement('div');role.className='noor-line-role';role.textContent=line.structural_role;item.append(role)}
+    content.append(item);
+   });
+   const url=String(section.source_url||'');
+   if(/^https:\/\/persianquran\.com\//.test(url)){const link=document.createElement('a');link.className='noor-source-link';link.href=url;link.target='_blank';link.rel='noopener';link.textContent='مشاهده صفحه اصلی این بخش';content.append(link)}
+   content.dataset.loaded='1';
+  });
+  details.append(content);host.append(details);
+ });
+ if(!filtered.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='بخشی با این عبارت پیدا نشد.';host.append(empty)}
+}
+async function showNoorArchive(){
+ $('home').classList.add('hidden');$('saved').classList.add('hidden');$('fullSurahView').classList.add('hidden');$('noorArchive').classList.remove('hidden');$('savedTab').classList.remove('active');$('noorTab').classList.add('active');window.scrollTo({top:0,behavior:'smooth'});
+ $('noorStatus').textContent='در حال بارگذاری ۱۳۱ بخش منبع تفسیر نور…';
+ try{await loadNoorSections();renderNoorArchive()}catch(e){$('noorStatus').textContent='بارگذاری گنجینه ناموفق بود: '+e.message;toast('دریافت متن تفسیر نور ناموفق بود')}
+}
+function showHome(){$('saved').classList.add('hidden');$('fullSurahView').classList.add('hidden');$('noorArchive').classList.add('hidden');$('home').classList.remove('hidden');$('savedTab').classList.remove('active');$('noorTab').classList.remove('active');window.scrollTo({top:0,behavior:'smooth'})}
 async function loadRandom(){const index=Math.floor(Math.random()*6236),v=verseAddress(index);showHome();await loadVerse(v.s,v.n,'random')}
 async function loadToday(){const v=verseAddress(dateIndex());showHome();await loadVerse(v.s,v.n,'today')}
 function restoreDynamicReciterOptions(){for(const [key,name] of Object.entries(RECITER_NAMES)){if(!key.startsWith('mp3:')||hiddenGlobalReciters.has(key))continue;for(const id of ['reciterSelect','libraryReciter']){const el=$(id);if(![...el.options].some(o=>o.value===key)){const o=document.createElement('option');o.value=key;o.textContent=name;el.append(o)}}}const selected=localStorage.getItem('ayah_selected_reciter');if(selected&&RECITER_NAMES[selected]&&!hiddenGlobalReciters.has(selected)){$('reciterSelect').value=selected;$('libraryReciter').value=selected;$('audioReciterName').textContent=RECITER_NAMES[selected]}renderManagedReciters()}
@@ -317,12 +485,13 @@ $('prevVerse').onclick=()=>moveVerse(-1);$('nextVerse').onclick=()=>moveVerse(1)
 $('searchBtn').onclick=searchQuran;$('qSearch').addEventListener('keydown',e=>{if(e.key==='Enter')searchQuran()});
 $('savedBack').onclick=()=>{showHome();loadToday()};
 $('savedTab').onclick=()=>{showSaved();window.scrollTo({top:0,behavior:'smooth'})};
+$('noorTab').onclick=showNoorArchive;$('noorBack').onclick=showHome;$('noorSearch').addEventListener('input',()=>{if(noorSections)renderNoorArchive()});
 $('goVerse').onclick=()=>{const sura=Number($('suraSelect').value),aya=Number(toEnglishDigits($('ayaNumber').value));if(!Number.isInteger(aya)||aya<1||aya>SURA_COUNTS[sura-1]){toast('شماره آیه را درست وارد کن');return}loadVerse(sura,aya,'search')};
 $('suraSelect').onchange=()=>{$('ayaNumber').max=SURA_COUNTS[Number($('suraSelect').value)-1];$('ayaNumber').value=toPersianDigits(1)};
 $('favorite').onclick=()=>{if(!current)return;let exists=saved.some(v=>v.id===current.id);if(exists){saved=saved.filter(v=>v.id!==current.id);toast('از ذخیره‌شده‌ها حذف شد')}else{saved.push({...current});toast('به علاقه‌مندی‌ها اضافه شد')}localStorage.setItem('ayah_saved',JSON.stringify(saved));draw()};
 function getLines(ctx,str,maxWidth){let words=str.trim().split(/\s+/),lines=[],line='';for(const word of words){const test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word}else line=test}if(line)lines.push(line);return lines}
 function drawLines(ctx,lines,cx,startY,lineH){lines.forEach((line,i)=>ctx.fillText(line,cx,startY+i*lineH));return startY+Math.max(0,lines.length-1)*lineH}
-async function createCard(){await document.fonts.ready;const c=document.createElement('canvas'),x=c.getContext('2d');c.width=1080;x.textAlign='center';x.textBaseline='alphabetic';x.direction='rtl';const gold=night?'#d8b76c':'#bd9147',ink=night?'#fff4dd':'#33271b',muted=night?'#e9d8b7':'#806c50',accent=night?'#e6c477':'#a97827';let arabicSize=78,arabicLines=[];while(arabicSize>47){x.font=`400 ${arabicSize}px Amiri`;arabicLines=getLines(x,current.a,850);if(arabicLines.length<=3)break;arabicSize-=3}x.font=`400 ${arabicSize}px Amiri`;arabicLines=getLines(x,current.a,850);const arabicLineH=Math.round(arabicSize*1.72);x.font='400 37px Vazirmatn';const translationLines=getLines(x,current.t+(current.footnotes?'\n\n'+current.footnotes:''),830);x.font='400 30px Vazirmatn';const tafsirLines=getLines(x,current.f+(current.tafsirNotes?'\n\n'+current.tafsirNotes:''),830);const yTitle=145,yArabic=340,arabicEnd=yArabic+Math.max(0,arabicLines.length-1)*arabicLineH,yRef=arabicEnd+100,yTranslationLabel=yRef+100,yTranslation=yTranslationLabel+85,translationEnd=yTranslation+Math.max(0,translationLines.length-1)*66,yTafsirLabel=translationEnd+115,yTafsir=yTafsirLabel+78,tafsirEnd=yTafsir+Math.max(0,tafsirLines.length-1)*55,footerY=tafsirEnd+125,H=footerY+155;c.height=H;const bg=x.createLinearGradient(0,0,1080,H);bg.addColorStop(0,night?'#102b49':'#fffaf0');bg.addColorStop(1,night?'#061426':'#f0e2c9');x.fillStyle=bg;x.fillRect(0,0,1080,H);x.strokeStyle=gold;x.lineWidth=3;x.strokeRect(38,38,1004,H-76);x.lineWidth=1.5;x.strokeRect(55,55,970,H-110);x.textAlign='center';x.textBaseline='alphabetic';x.direction='rtl';x.fillStyle=accent;x.font='700 55px Vazirmatn';x.fillText('۞  قرآن حکیم  ۞',540,yTitle);x.font=`400 ${arabicSize}px Amiri`;x.fillStyle=ink;drawLines(x,arabicLines,540,yArabic,arabicLineH);x.strokeStyle=gold;x.lineWidth=2;x.beginPath();x.moveTo(170,yRef-45);x.lineTo(910,yRef-45);x.stroke();x.font='500 32px Vazirmatn';x.fillStyle=muted;x.fillText(`سوره ${current.sn} · آیه ${current.n}`,540,yRef);x.font='600 31px Vazirmatn';x.fillStyle=accent;x.fillText('ترجمه فارسی',540,yTranslationLabel);x.font='400 37px Vazirmatn';x.fillStyle=ink;drawLines(x,translationLines,540,yTranslation,66);x.strokeStyle=gold;x.beginPath();x.moveTo(170,yTafsirLabel-45);x.lineTo(910,yTafsirLabel-45);x.stroke();x.font='600 31px Vazirmatn';x.fillStyle=accent;x.fillText('تفسیر سعدی',540,yTafsirLabel);x.font='400 30px Vazirmatn';x.fillStyle=muted;drawLines(x,tafsirLines,540,yTafsir,55);x.strokeStyle=gold;x.beginPath();x.moveTo(170,footerY-50);x.lineTo(910,footerY-50);x.stroke();x.font='600 25px Vazirmatn';x.fillStyle=accent;x.fillText(`ترجمه مرکز رواد ${TRANSLATION_VERSION} · تفسیر سعدی ${TAFSIR_VERSION}`,540,footerY);x.font='500 22px Vazirmatn';x.fillStyle=muted;x.fillText('منبع انتشار دیجیتال: QuranEnc.com',540,footerY+48);return new Promise(resolve=>c.toBlob(resolve,'image/png'))}
+async function createCard(){await document.fonts.ready;const c=document.createElement('canvas'),x=c.getContext('2d');c.width=1080;x.textAlign='center';x.textBaseline='alphabetic';x.direction='rtl';const gold=night?'#d8b76c':'#bd9147',ink=night?'#fff4dd':'#33271b',muted=night?'#e9d8b7':'#806c50',accent=night?'#e6c477':'#a97827';let arabicSize=78,arabicLines=[];while(arabicSize>47){x.font=`400 ${arabicSize}px Amiri`;arabicLines=getLines(x,current.a,850);if(arabicLines.length<=3)break;arabicSize-=3}x.font=`400 ${arabicSize}px Amiri`;arabicLines=getLines(x,current.a,850);const arabicLineH=Math.round(arabicSize*1.72);x.font='400 37px Vazirmatn';const translationLines=getLines(x,current.t+(current.footnotes?'\n\n'+current.footnotes:''),830);x.font='400 30px Vazirmatn';const tafsirLines=getLines(x,current.f+(current.tafsirNotes?'\n\n'+current.tafsirNotes:''),830);const yTitle=145,yArabic=340,arabicEnd=yArabic+Math.max(0,arabicLines.length-1)*arabicLineH,yRef=arabicEnd+100,yTranslationLabel=yRef+100,yTranslation=yTranslationLabel+85,translationEnd=yTranslation+Math.max(0,translationLines.length-1)*66,yTafsirLabel=translationEnd+115,yTafsir=yTafsirLabel+78,tafsirEnd=yTafsir+Math.max(0,tafsirLines.length-1)*55,footerY=tafsirEnd+125,H=footerY+155;c.height=H;const bg=x.createLinearGradient(0,0,1080,H);bg.addColorStop(0,night?'#102b49':'#fffaf0');bg.addColorStop(1,night?'#061426':'#f0e2c9');x.fillStyle=bg;x.fillRect(0,0,1080,H);x.strokeStyle=gold;x.lineWidth=3;x.strokeRect(38,38,1004,H-76);x.lineWidth=1.5;x.strokeRect(55,55,970,H-110);x.textAlign='center';x.textBaseline='alphabetic';x.direction='rtl';x.fillStyle=accent;x.font='700 55px Vazirmatn';x.fillText('۞  قرآن حکیم  ۞',540,yTitle);x.font=`400 ${arabicSize}px Amiri`;x.fillStyle=ink;drawLines(x,arabicLines,540,yArabic,arabicLineH);x.strokeStyle=gold;x.lineWidth=2;x.beginPath();x.moveTo(170,yRef-45);x.lineTo(910,yRef-45);x.stroke();x.font='500 32px Vazirmatn';x.fillStyle=muted;x.fillText(`سوره ${current.sn} · آیه ${current.n}`,540,yRef);x.font='600 31px Vazirmatn';x.fillStyle=accent;x.fillText('ترجمه فارسی',540,yTranslationLabel);x.font='400 37px Vazirmatn';x.fillStyle=ink;drawLines(x,translationLines,540,yTranslation,66);x.strokeStyle=gold;x.beginPath();x.moveTo(170,yTafsirLabel-45);x.lineTo(910,yTafsirLabel-45);x.stroke();x.font='600 31px Vazirmatn';x.fillStyle=accent;x.fillText('تفسیر نور',540,yTafsirLabel);x.font='400 30px Vazirmatn';x.fillStyle=muted;drawLines(x,tafsirLines,540,yTafsir,55);x.strokeStyle=gold;x.beginPath();x.moveTo(170,footerY-50);x.lineTo(910,footerY-50);x.stroke();x.font='600 25px Vazirmatn';x.fillStyle=accent;x.fillText(`ترجمه مرکز رواد ${TRANSLATION_VERSION} · تفسیر نور، محسن قرائتی`,540,footerY);x.font='500 22px Vazirmatn';x.fillStyle=muted;x.fillText('منبع انتشار دیجیتال: QuranEnc.com',540,footerY+48);return new Promise(resolve=>c.toBlob(resolve,'image/png'))}
 $('share').onclick=async()=>{if(!current)return;try{cardBlob=await createCard();$('preview').src=URL.createObjectURL(cardBlob);$('modal').classList.remove('hidden')}catch(e){toast('ساخت کارت تصویری ناموفق بود')}};
 $('close').onclick=()=>$('modal').classList.add('hidden');$('modal').onclick=e=>{if(e.target.id==='modal')$('modal').classList.add('hidden')};
 $('download').onclick=()=>{if(!cardBlob)return;let u=URL.createObjectURL(cardBlob),a=document.createElement('a');a.href=u;a.download=`ayah-${current.id.replace(':','-')}.png`;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200);toast('کارت تصویری ذخیره شد')};
